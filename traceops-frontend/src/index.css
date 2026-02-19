@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #00C8FF;
+  --color-danger: #FF4D6D;
+  --color-safe: #00FF9F;
+  --color-warning: #FFB830;
+  --color-dark: #050810;
+}
+
+@layer base {
+  body {
+    background-color: #f8fafc;
+    /* Rich dark blue for all default text */
+    color: #022c5a;
+    font-family: 'DM Sans', sans-serif;
+    background-image: url("data:image/svg+xml,%3Csvg width='50' height='50' viewBox='0 0 50 50' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300c8ff' fill-opacity='0.05'%3E%3Cpath d='M0 0h50v50H0z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 200, 255, 0.2);
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.1);
+  }
+  
+  .glow-border {
+    border-color: #00C8FF;
+    box-shadow: 0 0 10px rgba(0, 200, 255, 0.5);
+  }
+  
+  .scan-line {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .scan-line::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00C8FF, transparent);
+    animation: scan-line 3s linear infinite;
+    z-index: 10;
+  }
+  
+  .btn-primary {
+    /* Rich dark blue fill with white label */
+    background-color: #022c5a;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.3s;
+    box-shadow: 0 0 20px rgba(0, 200, 255, 0.4);
+  }
+  
+  .btn-primary:hover {
+    background-color: #033a7c;
+    box-shadow: 0 0 30px rgba(3, 58, 124, 0.6);
+    transform: translateY(-2px);
+  }
+  
+  .btn-outline {
+    border: 2px solid #00C8FF;
+    background-color: #022c5a;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.3s;
+    background: transparent;
+  }
+  
+  .btn-outline:hover {
+    background: #033a7c;
+    box-shadow: 0 0 20px rgba(3, 58, 124, 0.4);
+  }
+}
+
+@layer utilities {
+  /* Force all gray text utilities to our rich dark blue theme */
+  .text-gray-500,
+  .text-gray-600,
+  .text-gray-700,
+  .text-gray-800 {
+    color: #022c5a !important;
+  }
+
+  /* Headings or labels using text-primary should also follow dark blue theme */
+  .text-primary {
+    color: #022c5a !important;
+  }
+}

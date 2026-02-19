@@ -1,0 +1,138 @@
+{
+  "nav": {
+    "home": "होम",
+    "dashboard": "डैशबोर्ड",
+    "howItWorks": "यह कैसे काम करता है",
+    "report": "रिपोर्ट",
+    "contact": "संपर्क",
+    "launchDashboard": "डैशबोर्ड लॉन्च करें"
+  },
+  "landing": {
+    "tagline": "डिजिटल अरेस्ट डिटेक्शन सिस्टम",
+    "heroTitle": "पता लगाएं. विश्लेषण करें. सुरक्षा करें।",
+    "heroSubtitle": "ऑडियो, वीडियो, दस्तावेज़ और छवियों में डिजिटल अरेस्ट घोटालों की पहचान करने के लिए AI-संचालित फोरेंसिक उपकरण",
+    "analyzeNow": "🔍 अभी विश्लेषण करें",
+    "viewSampleReport": "📋 नमूना रिपोर्ट देखें",
+    "stats": {
+      "casesAnalyzed": "विश्लेषित मामले",
+      "detectionAccuracy": "डिटेक्शन सटीकता",
+      "languagesSupported": "समर्थित भाषाएं",
+      "avgAnalysisTime": "औसत विश्लेषण समय"
+    },
+    "howItWorks": {
+      "title": "यह कैसे काम करता है",
+      "step1": {
+        "title": "📤 फ़ाइल अपलोड करें",
+        "description": "आपको मिली ऑडियो, वीडियो, PDF या छवि साझा करें"
+      },
+      "step2": {
+        "title": "🤖 AI विश्लेषण करता है",
+        "description": "हमारे एजेंट घोटाले के पैटर्न, प्रतिरूपण और खतरों को स्कैन करते हैं"
+      },
+      "step3": {
+        "title": "📄 रिपोर्ट प्राप्त करें",
+        "description": "अगले कदमों के साथ एक पेशेवर फोरेंसिक रिपोर्ट डाउनलोड करें"
+      }
+    },
+    "fileTypes": {
+      "audio": "🎵 ऑडियो",
+      "video": "🎬 वीडियो",
+      "pdf": "📄 PDF",
+      "image": "🖼️ छवि"
+    },
+    "footer": {
+      "disclaimer": "TraceOps किसी भी सरकारी एजेंसी से संबद्ध नहीं है। यह उपकरण केवल घोटाले की पहचान में सहायता करता है।",
+      "privacy": "गोपनीयता नीति",
+      "terms": "नियम",
+      "contact": "संपर्क"
+    }
+  },
+  "dashboard": {
+    "sidebar": {
+      "home": "होम",
+      "newAnalysis": "नया विश्लेषण",
+      "myReports": "मेरी रिपोर्टें",
+      "howItWorks": "यह कैसे काम करता है",
+      "settings": "सेटिंग्स",
+      "language": "भाषा"
+    },
+    "upload": {
+      "title": "🔒 साक्ष्य फ़ाइल अपलोड करें",
+      "dragDrop": "खींचें और छोड़ें या ब्राउज़ करें",
+      "supported": "समर्थित: MP3 MP4 WAV PDF JPG PNG",
+      "maxSize": "अधिकतम आकार: प्रति फ़ाइल 100MB"
+    },
+    "analysis": {
+      "options": {
+        "detectImpersonation": "प्रतिरूपण का पता लगाएं (CBI/ED/पुलिस/RBI)",
+        "extractEntities": "मुख्य इकाइयां निकालें (नाम, नंबर, राशि)",
+        "identifyCoercion": "बलपूर्वक रणनीतियों की पहचान करें",
+        "checkDeepfake": "डीपफेक संकेतकों की जांच करें",
+        "crossReference": "राष्ट्रीय घोटाला डेटाबेस के साथ क्रॉस-रेफरेंस"
+      },
+      "language": "रिपोर्ट आउटपुट के लिए भाषा",
+      "analyzeNow": "🚀 अभी विश्लेषण करें",
+      "processing": {
+        "fileReceived": "✅ फ़ाइल प्राप्त और सत्यापित",
+        "extracting": "⟳ सामग्री निकाल रहे हैं...",
+        "threatAnalysis": "⟳ खतरा विश्लेषण एजेंट चला रहे हैं...",
+        "correlating": "⟳ घोटाला डेटाबेस के साथ सहसंबंध...",
+        "generating": "⟳ रिपोर्ट जेनरेट कर रहे हैं..."
+      }
+    },
+    "results": {
+      "caseId": "मामला आईडी",
+      "file": "फ़ाइल",
+      "duration": "अवधि",
+      "analyzed": "विश्लेषित",
+      "threatScore": "खतरा स्कोर",
+      "highRisk": "उच्च जोखिम — डिजिटल अरेस्ट घोटाला पाया गया",
+      "stats": {
+        "threatLevel": "खतरा स्तर",
+        "scamType": "घोटाला प्रकार",
+        "entitiesFound": "मिली इकाइयां",
+        "confidence": "आत्मविश्वास"
+      },
+      "tabs": {
+        "executiveSummary": "कार्यकारी सारांश",
+        "detailedEvidence": "विस्तृत साक्ष्य",
+        "mitigationSteps": "शमन कदम",
+        "forensicReport": "फोरेंसिक रिपोर्ट"
+      }
+    }
+  },
+  "report": {
+    "executiveSummary": {
+      "caseOverview": "मामले का अवलोकन",
+      "scamClassification": "घोटाला वर्गीकरण",
+      "severity": "गंभीरता",
+      "recommendedAction": "अनुशंसित कार्रवाई"
+    },
+    "evidence": {
+      "transcription": "ट्रांसक्रिप्शन",
+      "extractedText": "निकाला गया पाठ",
+      "keyEntities": "मुख्य इकाइयां",
+      "entityType": "इकाई प्रकार",
+      "value": "मूल्य",
+      "riskFlag": "जोखिम ध्वज"
+    },
+    "mitigation": {
+      "immediateActions": "तत्काल कार्रवाई",
+      "preventiveMeasures": "निवारक उपाय"
+    },
+    "forensic": {
+      "downloadPdf": "⬇️ PDF रिपोर्ट डाउनलोड करें",
+      "shareWhatsapp": "📤 WhatsApp के माध्यम से साझा करें",
+      "emailReport": "📧 रिपोर्ट ईमेल करें"
+    }
+  },
+  "common": {
+    "systemOnline": "🟢 सिस्टम ऑनलाइन",
+    "high": "उच्च",
+    "medium": "मध्यम",
+    "low": "कम",
+    "critical": "गंभीर",
+    "digitalArrest": "डिजिटल अरेस्ट",
+    "justNow": "अभी"
+  }
+}

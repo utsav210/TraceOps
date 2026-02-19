@@ -1,0 +1,138 @@
+{
+  "nav": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "howItWorks": "How It Works",
+    "report": "Report",
+    "contact": "Contact",
+    "launchDashboard": "Launch Dashboard"
+  },
+  "landing": {
+    "tagline": "DIGITAL ARREST DETECTION SYSTEM",
+    "heroTitle": "DETECT. ANALYZE. PROTECT.",
+    "heroSubtitle": "AI-powered forensic tool to identify Digital Arrest scams in audio, video, documents & images",
+    "analyzeNow": "🔍 Analyze Now",
+    "viewSampleReport": "📋 View Sample Report",
+    "stats": {
+      "casesAnalyzed": "Cases Analyzed",
+      "detectionAccuracy": "Detection Accuracy",
+      "languagesSupported": "Languages Supported",
+      "avgAnalysisTime": "Average Analysis Time"
+    },
+    "howItWorks": {
+      "title": "How It Works",
+      "step1": {
+        "title": "📤 Upload File",
+        "description": "Share the audio, video, PDF or image you received"
+      },
+      "step2": {
+        "title": "🤖 AI Analyzes",
+        "description": "Our agents scan for scam patterns, impersonation & threats"
+      },
+      "step3": {
+        "title": "📄 Get Report",
+        "description": "Download a professional forensic report with next steps"
+      }
+    },
+    "fileTypes": {
+      "audio": "🎵 Audio",
+      "video": "🎬 Video",
+      "pdf": "📄 PDF",
+      "image": "🖼️ Image"
+    },
+    "footer": {
+      "disclaimer": "TraceOps is not affiliated with any government agency. This tool assists in scam detection only.",
+      "privacy": "Privacy Policy",
+      "terms": "Terms",
+      "contact": "Contact"
+    }
+  },
+  "dashboard": {
+    "sidebar": {
+      "home": "Home",
+      "newAnalysis": "New Analysis",
+      "myReports": "My Reports",
+      "howItWorks": "How It Works",
+      "settings": "Settings",
+      "language": "Language"
+    },
+    "upload": {
+      "title": "🔒 UPLOAD EVIDENCE FILE",
+      "dragDrop": "Drag & drop or browse",
+      "supported": "Supported: MP3 MP4 WAV PDF JPG PNG",
+      "maxSize": "Max size: 100MB per file"
+    },
+    "analysis": {
+      "options": {
+        "detectImpersonation": "Detect Impersonation (CBI/ED/Police/RBI)",
+        "extractEntities": "Extract Key Entities (Names, Numbers, Amounts)",
+        "identifyCoercion": "Identify Coercion Tactics",
+        "checkDeepfake": "Check for Deepfake Indicators",
+        "crossReference": "Cross-reference National Scam Database"
+      },
+      "language": "Language for report output",
+      "analyzeNow": "🚀 ANALYZE NOW",
+      "processing": {
+        "fileReceived": "✅ File received & validated",
+        "extracting": "⟳ Extracting content...",
+        "threatAnalysis": "⟳ Running Threat Analysis Agent...",
+        "correlating": "⟳ Correlating with scam database...",
+        "generating": "⟳ Generating report..."
+      }
+    },
+    "results": {
+      "caseId": "CASE ID",
+      "file": "File",
+      "duration": "Duration",
+      "analyzed": "Analyzed",
+      "threatScore": "Threat Score",
+      "highRisk": "HIGH RISK — DIGITAL ARREST SCAM DETECTED",
+      "stats": {
+        "threatLevel": "Threat Level",
+        "scamType": "Scam Type",
+        "entitiesFound": "Entities Found",
+        "confidence": "Confidence"
+      },
+      "tabs": {
+        "executiveSummary": "EXECUTIVE SUMMARY",
+        "detailedEvidence": "DETAILED EVIDENCE",
+        "mitigationSteps": "MITIGATION STEPS",
+        "forensicReport": "FORENSIC REPORT"
+      }
+    }
+  },
+  "report": {
+    "executiveSummary": {
+      "caseOverview": "CASE OVERVIEW",
+      "scamClassification": "SCAM CLASSIFICATION",
+      "severity": "SEVERITY",
+      "recommendedAction": "RECOMMENDED ACTION"
+    },
+    "evidence": {
+      "transcription": "Transcription",
+      "extractedText": "Extracted Text",
+      "keyEntities": "Key Entities",
+      "entityType": "Entity Type",
+      "value": "Value",
+      "riskFlag": "Risk Flag"
+    },
+    "mitigation": {
+      "immediateActions": "IMMEDIATE ACTIONS",
+      "preventiveMeasures": "PREVENTIVE MEASURES"
+    },
+    "forensic": {
+      "downloadPdf": "⬇️ Download PDF Report",
+      "shareWhatsapp": "📤 Share via WhatsApp",
+      "emailReport": "📧 Email Report"
+    }
+  },
+  "common": {
+    "systemOnline": "🟢 SYSTEM ONLINE",
+    "high": "HIGH",
+    "medium": "MEDIUM",
+    "low": "LOW",
+    "critical": "CRITICAL",
+    "digitalArrest": "Digital Arrest",
+    "justNow": "Just now"
+  }
+}

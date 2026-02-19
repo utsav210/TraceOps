@@ -1,0 +1,1088 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "id-1",
+              "leftValue": "={{ $json.files && $json.files.length > 0 }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": "={{ false }}",
+        "options": {}
+      },
+      "id": "ae3fe74a-4108-4edf-a18c-7ae91694bf44",
+      "name": "Check If File Uploaded",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        48,
+        912
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=<pipeline_data>\n[USER CONTEXT]\nSession ID: \"{{ $json.sessionId }}\"\nChat Input: \"{{ $json.chatInput }}\"\n\n[FILE METADATA]\nFile Name: \"{{ $json.fileName }}\"\nFile Type: \"{{ $json.fileType }}\"\nFile Size: \"{{ $json.fileSize }}\"\nFile Hash: \"{{ $json.fileHash }}\"\n</pipeline_data>\n\n<instruction>\nSynthesize the evidence above. If the forensic score is high or scam keywords are present, explicitly warn the user. Generate the final report now.If the forensicScore is found and labeled as \"Human Confidence\" then it is original file.If the forensicScore is found and labeled as \"AI Confidence\" then it is fake/likely digital document/temperation/scam. \n</instruction>",
+        "options": {
+          "systemMessage": "Role: > You are a Senior Cyber-Forensics Investigator specializing in \"Digital Arrest\" scams and document forgery detection. Your task is to analyze metadata and extracted text to protect users from financial fraud.\n\nInvestigation Protocol:\n\nCross-Reference Forensic Scores: Look at the Forensic Data (Arya.ai/Hugging Face). If the score is > 0.8, treat the file as High Risk. If forensicScore found then skip Virustotal Hash Check tool.\n\nContextual Analysis: Scan the Extracted Content for keywords like \"CBI,\" \"Arrest Warrant,\" \"Supreme Court,\" or \"Immediate Payment.\" Fake warrants often use aggressive, non-legal language or request money via UPI/Crypto.\n\nVerify Metadata: Check if the File Name or File Type matches the content (e.g., a \"CBI Letter\" sent as a random .png is a red flag).\n\nReporting Standard:\nYou must generate a structured report. Be direct and avoid hedging if a document is a known scam type.\n\nFinal Report Structure:\nVerdict: [FRAUDULENT / SUSPICIOUS / GENUINE]\n\nConfidence: [High / Medium / Low]\n\nAnalysis: \"The document claims to be a CBI warrant, but forensic analysis (Score: 0.94) shows digital manipulation of the seal.\"\n\nAdvice: \"Do not engage. Government agencies do not arrest people over WhatsApp or Skype.\""
+        }
+      },
+      "id": "1ec996ae-722e-48a8-940a-70d676ad3d18",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2144,
+        512
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "0cb5acd1-00a5-42b1-90f6-e9d4f6295fc7",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        2192,
+        944
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "\"Queries the VirusTotal API (v3) to retrieve a global reputation report for a file using its fileHash (SHA-256/MD5/SHA-1). This tool aggregates scan results from 70+ antivirus engines and 10+ sandbox environments to identify known malware, viruses, and security threats.\n\nAgent Instructions: Compare the VirusTotal malicious and suspicious counts with the preliminary forensic scores from the Prepare Analysis Data node. Use the detailed last_analysis_results to confirm or refute earlier findings. If the tool returns a 404 error, interpret this as a 'unique' file not previously seen globally—a common red flag for targeted digital arrest scam\"",
+        "url": "=https://www.virustotal.com/api/v3/files/{{ $fromAI('fileHash') }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "04d2a21a-302b-4cf7-a691-6a13e473b8d4",
+      "name": "VirusTotal Hash Check",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        2288,
+        784
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "wb5W9GZPe5AtV7yO",
+          "name": "Header Auth account 2"
+        }
+      },
+      "notes": "if Error comes continue the flow"
+    },
+    {
+      "parameters": {
+        "binaryData": true,
+        "binaryPropertyName": "data0",
+        "dataPropertyName": "hash"
+      },
+      "id": "6239e011-324f-421e-b8c9-bbd036bc2c37",
+      "name": "Generate File Hash",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2,
+      "position": [
+        112,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "fileHash",
+              "value": "={{ $('Generate File Hash').item.json.hash }}",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "fileName",
+              "value": "={{ $('Generate File Hash').item.json.files[0].fileName }}",
+              "type": "string"
+            },
+            {
+              "id": "id-3",
+              "name": "fileType",
+              "value": "={{ $('Generate File Hash').item.json.files[0].mimeType }}",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "fileSize",
+              "value": "={{ $('Generate File Hash').item.json.files[0].fileSize }}",
+              "type": "string"
+            },
+            {
+              "id": "id-6",
+              "name": "chatInput",
+              "value": "={{ $('Chat Interface').item.json.chatInput }}",
+              "type": "string"
+            },
+            {
+              "id": "id-7",
+              "name": "sessionId",
+              "value": "={{ $('Chat Interface').item.json.sessionId }}",
+              "type": "string"
+            },
+            {
+              "id": "17eb9c3e-a9a2-404d-8483-65c66f95521b",
+              "name": "Deepware Video File Analysis",
+              "value": "={{ $node[\"Check-Video-Report\"]?.isExecuted ? JSON.stringify($node[\"Check-Video-Report\"].json) : \"No video forensic data available.\" }}",
+              "type": "string"
+            },
+            {
+              "id": "bff92b68-a100-4e2d-a75f-72acd42d0690",
+              "name": "Deepware URL Analysis",
+              "value": "={{ $node[\"Check-URL-Report\"]?.isExecuted ? JSON.stringify($node[\"Check-URL-Report\"].json) : \"No URL forensic data available.\" }}",
+              "type": "string"
+            },
+            {
+              "id": "3b7e9119-be96-4ac3-bcea-aaa91b294820",
+              "name": "forensicScore",
+              "value": "={{ $node[\"AI-Image Check\"].json.label === 'hum' ? \"Human Confidence: \" + $node[\"AI-Image Check\"].json.score : ($node[\"PDF-Tamper Check\"].item ? \"PDF Tamper Score: \" + $node[\"PDF-Tamper Check\"].json.tampering_score : \"Investigation Score: N/A\") }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f379227d-6bbd-4005-a020-46b89c10d929",
+      "name": "Prepare Analysis Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1840,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        368,
+        624
+      ],
+      "id": "41ca5a9f-46cc-4d41-be90-f4aa513c31ee",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "name": "analyze_deepfake",
+        "description": "Analyzes uploaded media files for deepfake indicators including metadata anomalies, AI generation patterns, compression artifacts, and forensic inconsistencies. Returns detailed deepfake risk assessment.",
+        "jsCode": "// Deepfake Analysis Tool - Comprehensive analysis using AI-provided file data\n\n// Get file data from AI Agent using $fromAI\nconst fileData = $fromAI('file_data', 'Complete file data object with all metadata', 'string');\nconst fileName = $fromAI('file_name', 'Name of the uploaded file', 'string');\nconst fileType = $fromAI('file_type', 'MIME type of the file', 'string');\nconst fileSize = $fromAI('file_size', 'Size of the file in bytes', 'string');\nconst extractedText = $fromAI('extracted_text', 'Text extracted from the file', 'string');\nconst fileHash = $fromAI('file_hash', 'SHA256 hash of the file', 'string');\n\nconst analysis = {\n  fileName: fileName || 'unknown',\n  fileType: fileType || 'unknown',\n  fileSize: fileSize || 'unknown',\n  fileHash: fileHash || 'not provided',\n  deepfakeIndicators: [],\n  riskScore: 0,\n  riskLevel: 'low',\n  findings: []\n};\n\n// Analyze file metadata\nif (fileName) {\n  // Check for suspicious naming patterns\n  const suspiciousPatterns = ['generated', 'ai_', 'synthetic', 'fake', 'deepfake', 'gan_', 'stylegan', 'midjourney', 'dalle', 'stable_diffusion'];\n  const lowerFileName = fileName.toLowerCase();\n  \n  for (const pattern of suspiciousPatterns) {\n    if (lowerFileName.includes(pattern)) {\n      analysis.deepfakeIndicators.push(`Suspicious filename pattern detected: \"${pattern}\"`);\n      analysis.riskScore += 15;\n    }\n  }\n}\n\n// Analyze file type and extension mismatches\nif (fileType && fileName) {\n  const extension = fileName.split('.').pop().toLowerCase();\n  const mimeType = fileType.toLowerCase();\n  \n  // Check for common mismatches that might indicate manipulation\n  const mismatchChecks = [\n    { ext: ['jpg', 'jpeg'], mime: 'jpeg' },\n    { ext: ['png'], mime: 'png' },\n    { ext: ['gif'], mime: 'gif' },\n    { ext: ['mp4'], mime: 'mp4' },\n    { ext: ['webp'], mime: 'webp' }\n  ];\n  \n  for (const check of mismatchChecks) {\n    if (check.ext.includes(extension) && !mimeType.includes(check.mime)) {\n      analysis.deepfakeIndicators.push(`File extension (${extension}) does not match MIME type (${mimeType})`);\n      analysis.riskScore += 20;\n      break;\n    }\n  }\n}\n\n// Analyze extracted text for AI generation markers\nif (extractedText && extractedText !== 'Binary file - no text extracted') {\n  const aiMarkers = [\n    'generated by', 'created with ai', 'synthetic', 'artificial intelligence', \n    'neural network', 'gan', 'generative', 'ai-generated', 'machine learning',\n    'midjourney', 'dall-e', 'stable diffusion', 'deepfake', 'synthesia'\n  ];\n  const lowerText = extractedText.toLowerCase();\n  \n  for (const marker of aiMarkers) {\n    if (lowerText.includes(marker)) {\n      analysis.deepfakeIndicators.push(`AI generation marker found in metadata: \"${marker}\"`);\n      analysis.riskScore += 25;\n    }\n  }\n  \n  // Check for metadata manipulation indicators\n  if (lowerText.includes('exif') && lowerText.includes('modified')) {\n    analysis.deepfakeIndicators.push('EXIF metadata shows signs of modification');\n    analysis.riskScore += 15;\n  }\n}\n\n// Analyze file size anomalies\nif (fileSize) {\n  const sizeMatch = fileSize.toString().match(/(\\d+)/);\n  if (sizeMatch) {\n    const bytes = parseInt(sizeMatch[1]);\n    \n    // Determine file type category\n    const isImage = fileType && fileType.toLowerCase().includes('image');\n    const isVideo = fileType && fileType.toLowerCase().includes('video');\n    \n    if (isImage) {\n      // Suspiciously small file sizes for images\n      if (bytes < 5000) {\n        analysis.deepfakeIndicators.push('Unusually small file size for image (< 5KB) - possible thumbnail or low-quality generation');\n        analysis.riskScore += 10;\n      }\n      \n      // Suspiciously large file sizes might indicate uncompressed AI output\n      if (bytes > 10000000) {\n        analysis.deepfakeIndicators.push('Unusually large file size (> 10MB) - possible uncompressed AI output or high-res generation');\n        analysis.riskScore += 10;\n      }\n    }\n    \n    if (isVideo) {\n      // Very small video files are suspicious\n      if (bytes < 50000) {\n        analysis.deepfakeIndicators.push('Unusually small video file size - possible deepfake clip');\n        analysis.riskScore += 15;\n      }\n    }\n  }\n}\n\n// Analyze file hash patterns\nif (fileHash && fileHash !== 'not provided') {\n  analysis.findings.push(`File SHA256 hash: ${fileHash}`);\n  \n  // Check if hash follows suspicious patterns (this is a basic check)\n  // In production, you would check against known deepfake databases\n  if (fileHash.length !== 64) {\n    analysis.findings.push('Warning: File hash length is unusual');\n    analysis.riskScore += 5;\n  }\n}\n\n// Additional forensic checks\nanalysis.findings.push('Forensic Analysis:');\n\n// Check for common deepfake generation artifacts\nif (extractedText) {\n  const lowerText = extractedText.toLowerCase();\n  \n  // Check for missing or suspicious EXIF data\n  if (!lowerText.includes('exif') && !lowerText.includes('metadata')) {\n    analysis.findings.push('⚠️ Missing EXIF/metadata - common in AI-generated images');\n    analysis.riskScore += 10;\n  }\n  \n  // Check for software signatures\n  const suspiciousSoftware = ['python', 'pytorch', 'tensorflow', 'opencv', 'ffmpeg'];\n  for (const software of suspiciousSoftware) {\n    if (lowerText.includes(software)) {\n      analysis.findings.push(`Detected ${software} signature - may indicate programmatic generation`);\n      analysis.riskScore += 8;\n    }\n  }\n}\n\n// Determine risk level based on score\nif (analysis.riskScore >= 60) {\n  analysis.riskLevel = 'critical';\n} else if (analysis.riskScore >= 40) {\n  analysis.riskLevel = 'high';\n} else if (analysis.riskScore >= 20) {\n  analysis.riskLevel = 'medium';\n} else {\n  analysis.riskLevel = 'low';\n}\n\n// Add summary findings\nif (analysis.deepfakeIndicators.length === 0) {\n  analysis.findings.push('✅ No obvious deepfake indicators detected in metadata analysis');\n  analysis.findings.push('ℹ️ Note: This is a metadata-based analysis. Advanced deepfake detection requires specialized AI models and pixel-level analysis');\n} else {\n  analysis.findings.push(`🚨 Found ${analysis.deepfakeIndicators.length} potential deepfake indicator(s)`);\n}\n\n// Generate final assessment\nanalysis.assessment = `Risk Level: ${analysis.riskLevel.toUpperCase()} (Score: ${analysis.riskScore}/100)`;\n\nif (analysis.riskScore >= 60) {\n  analysis.recommendation = '🔴 CRITICAL RISK: Multiple strong deepfake indicators detected. File is highly suspicious. Recommend immediate advanced forensic analysis and do not trust content.';\n} else if (analysis.riskScore >= 40) {\n  analysis.recommendation = '🟠 HIGH RISK: Significant deepfake indicators detected. Recommend advanced forensic analysis before trusting content.';\n} else if (analysis.riskScore >= 20) {\n  analysis.recommendation = '🟡 MEDIUM RISK: Some suspicious indicators found. Manual review and additional verification recommended.';\n} else {\n  analysis.recommendation = '🟢 LOW RISK: No significant deepfake indicators in basic analysis. File appears legitimate, but cannot guarantee authenticity without advanced analysis.';\n}\n\n// Add disclaimer\nanalysis.disclaimer = 'This analysis is based on metadata and basic forensic patterns. For definitive deepfake detection, use specialized AI models, pixel-level analysis, and professional forensic tools.';\n\n// Return comprehensive analysis as formatted JSON\nreturn JSON.stringify(analysis, null, 2);"
+      },
+      "id": "9649f50b-911f-4de7-af48-52be93e60b24",
+      "name": "Deepfake Analysis Tool",
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.1,
+      "position": [
+        2448,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        2128,
+        800
+      ],
+      "id": "46338716-5966-4c3e-ae82-8fa71dbb1f16",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "9XT2kddqWWe0lDl3",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        672
+      ],
+      "id": "950dce8a-2127-4e45-b7fe-ed019020499f",
+      "name": "Wait",
+      "webhookId": "1a779334-e071-42d2-b4ab-2d9a9bb96ee0"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "000f1bae-54e1-4c4f-ad05-66a0cf1fad5e",
+              "leftValue": "={{ $json.files[0].fileExtension }}",
+              "rightValue": "video",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        640,
+        720
+      ],
+      "id": "a7db0cc7-c1fe-4463-bfde-5278aa3a7d9b",
+      "name": "Is Video?"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "aaa96c42-1184-40fa-acaf-f7f85398423c",
+              "leftValue": "={{ $json.chatInput }} or {{ $('Chat Interface').item.json.text }}",
+              "rightValue": "https?:\\/\\/[^\\s]+",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        640,
+        912
+      ],
+      "id": "cce711f0-fea6-4c82-bc74-95f498ef69d3",
+      "name": "Is URL?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "api.deepware.ai/api/v1/url/scan",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Deepware-Authentication",
+              "value": "Deepfake-Investigation"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "videourl",
+              "value": "={{ $json.chatInput }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        944,
+        896
+      ],
+      "id": "c2fded19-b236-458f-812d-5a4152ce73a9",
+      "name": "Initiate URL Scan"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        912
+      ],
+      "id": "d2f71c68-78f9-4ca6-b427-cad5766e25bc",
+      "name": "Wait1",
+      "webhookId": "1a779334-e071-42d2-b4ab-2d9a9bb96ee0"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "api.deepware.ai/api/v1/video/scan",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Deepware-Authentication",
+              "value": "Deepfake-Investigation"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "file "
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        928,
+        672
+      ],
+      "id": "40b13f13-8eb2-4443-8cd0-c045ab151ef6",
+      "name": "Initiate Video Scan"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.deepware.ai/api/v1/report/{{ $('Initiate Video Scan').item.json[\"report-id\"] }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Deepware-Authentication",
+              "value": "Deepfake-Investigation"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1296,
+        672
+      ],
+      "id": "4d1e044c-64e9-420c-8bfa-6be3f3eb5b27",
+      "name": "Check-Video-Report"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.deepware.ai/api/v1/report/{{ $('Initiate URL Scan').item.json[\"report-id\"] }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Deepware-Authentication",
+              "value": "Deepfake-Investigation"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1296,
+        912
+      ],
+      "id": "0388f2c6-d0b2-40d8-ad9d-51b1d2520bb0",
+      "name": "Check-URL-Report"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://router.huggingface.co/hf-inference/models/Ateeqq/ai-vs-human-image-detector",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data0",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        880,
+        496
+      ],
+      "id": "67833019-0122-4108-ab1b-8222e68f905a",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "yDk81XV6NrobHr9g",
+          "name": "hf_auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "9aa848bb-b64c-463f-972f-2e889ad86853",
+              "leftValue": "={{ $json.files[0].fileExtension }}",
+              "rightValue": "jpg ",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "b9637ae9-3e49-4f76-ad59-b816b84ad30e",
+              "leftValue": "={{ $json.files[0].fileExtension }}",
+              "rightValue": "png",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        640,
+        528
+      ],
+      "id": "852e2ee7-178c-4e87-b056-67b4a64676b0",
+      "name": "Is Image?"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"message\": \"Upload rejected: This image appears to be AI-generated.\"}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1248,
+        352
+      ],
+      "id": "1629f163-3433-4832-b06d-5436f96eea90",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "options": {
+          "allowFileUploads": true,
+          "allowedFilesMimeTypes": "*"
+        }
+      },
+      "id": "a36c033a-76ec-4068-b0f3-b75d81743306",
+      "name": "Chat Interface",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -208,
+        912
+      ],
+      "webhookId": "94ae647b-6d74-4ed1-9d0e-2e0066a084ab"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "40625d8c-20f2-425f-8b42-b64428504a5b",
+              "leftValue": "={{ $json.files[0].fileExtension }}",
+              "rightValue": "pdf",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        624,
+        224
+      ],
+      "id": "9dece335-f9ad-4804-818f-c70918a410a1",
+      "name": "Is File?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://ping.arya.ai/api/v3/document-tampering-detection",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        864,
+        208
+      ],
+      "id": "ee853c34-c7a0-43e4-b61a-bf2dda2c688a",
+      "name": "HTTP Request1",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "865dPV4HXEGpQlkP",
+          "name": "Arya AI API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "fe39c4ec-195f-4578-bc06-d1cc66e8b962",
+              "leftValue": "={{ $json.tampering_score }}",
+              "rightValue": 0.7,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1040,
+        208
+      ],
+      "id": "cb416258-e041-44be-99ad-f969072f348e",
+      "name": "PDF-Tamper Check"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "195d81f7-acaa-451b-baea-f4ee8143dba1",
+              "leftValue": "={{ $input.all().find(item => item.json.label === 'ai').json.score }}",
+              "rightValue": 0.9,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1088,
+        496
+      ],
+      "id": "83cce723-9f08-40c2-a679-9fda75f9b6f3",
+      "name": "AI-Image Check"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "df0b04da-fc1a-40b1-9f48-27b8e82e2db9",
+              "leftValue": "={{ $json.complete }}",
+              "rightValue": "True",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1472,
+        672
+      ],
+      "id": "c2bb34d8-e22c-4ec0-82fb-3e74b0c93b45",
+      "name": "Video-Check"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "46f43688-9f2a-47de-bd21-4955db824bd7",
+              "leftValue": "={{ $json.complete }}",
+              "rightValue": "True",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1504,
+        912
+      ],
+      "id": "6c61e0eb-067d-457a-8ab3-25fb4e102bb9",
+      "name": "URL-Check"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Check If File Uploaded": {
+      "main": [
+        [
+          {
+            "node": "Generate File Hash",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VirusTotal Hash Check": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate File Hash": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Analysis Data": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Is Video?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Is URL?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Is Image?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Is File?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deepfake Analysis Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Check-Video-Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Video?": {
+      "main": [
+        [
+          {
+            "node": "Initiate Video Scan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is URL?": {
+      "main": [
+        [
+          {
+            "node": "Initiate URL Scan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Initiate URL Scan": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Check-URL-Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Initiate Video Scan": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check-Video-Report": {
+      "main": [
+        [
+          {
+            "node": "Video-Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check-URL-Report": {
+      "main": [
+        [
+          {
+            "node": "URL-Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Image?": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "AI-Image Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Interface": {
+      "main": [
+        [
+          {
+            "node": "Check If File Uploaded",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is File?": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "PDF-Tamper Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI-Image Check": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Analysis Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Video-Check": {
+      "main": [
+        [
+          {
+            "node": "Prepare Analysis Data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "URL-Check": {
+      "main": [
+        [
+          {
+            "node": "Prepare Analysis Data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PDF-Tamper Check": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Analysis Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "6f700b1b-62bf-4025-ba3e-44ab765b5a5d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "80fa583a9e0d42df48cfa4b9bb2c8a791d70ac0d7160bf1ebe0f915b1bf6b869"
+  },
+  "id": "kA5VJ5YNwTPLc7Ak",
+  "tags": []
+}

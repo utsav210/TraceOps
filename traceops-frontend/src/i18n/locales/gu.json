@@ -1,0 +1,138 @@
+{
+  "nav": {
+    "home": "હોમ",
+    "dashboard": "ડેશબોર્ડ",
+    "howItWorks": "તે કેવી રીતે કામ કરે છે",
+    "report": "રિપોર્ટ",
+    "contact": "સંપર્ક",
+    "launchDashboard": "ડેશબોર્ડ લોન્ચ કરો"
+  },
+  "landing": {
+    "tagline": "ડિજિટલ અરેસ્ટ ડિટેક્શન સિસ્ટમ",
+    "heroTitle": "શોધો. વિશ્લેષણ કરો. સુરક્ષા કરો.",
+    "heroSubtitle": "ઓડિયો, વિડિયો, દસ્તાવેજો અને છબીઓમાં ડિજિટલ અરેસ્ટ સ્કેમની ઓળખ કરવા માટે AI-સંચાલિત ફોરેન્સિક સાધન",
+    "analyzeNow": "🔍 હમણાં વિશ્લેષણ કરો",
+    "viewSampleReport": "📋 નમૂના રિપોર્ટ જુઓ",
+    "stats": {
+      "casesAnalyzed": "વિશ્લેષિત કેસ",
+      "detectionAccuracy": "ડિટેક્શન ચોકસાઈ",
+      "languagesSupported": "સમર્થિત ભાષાઓ",
+      "avgAnalysisTime": "સરેરાશ વિશ્લેષણ સમય"
+    },
+    "howItWorks": {
+      "title": "તે કેવી રીતે કામ કરે છે",
+      "step1": {
+        "title": "📤 ફાઇલ અપલોડ કરો",
+        "description": "તમને મળેલી ઓડિયો, વિડિયો, PDF અથવા છબી શેર કરો"
+      },
+      "step2": {
+        "title": "🤖 AI વિશ્લેષણ કરે છે",
+        "description": "અમારા એજન્ટ્સ સ્કેમ પેટર્ન, ઓળખચોરી અને ધમકીઓને સ્કેન કરે છે"
+      },
+      "step3": {
+        "title": "📄 રિપોર્ટ મેળવો",
+        "description": "આગળના પગલાઓ સાથે વ્યાવસાયિક ફોરેન્સિક રિપોર્ટ ડાઉનલોડ કરો"
+      }
+    },
+    "fileTypes": {
+      "audio": "🎵 ઓડિયો",
+      "video": "🎬 વિડિયો",
+      "pdf": "📄 PDF",
+      "image": "🖼️ છબી"
+    },
+    "footer": {
+      "disclaimer": "TraceOps કોઈપણ સરકારી એજન્સી સાથે સંકળાયેલ નથી. આ સાધન ફક્ત સ્કેમ ડિટેક્શનમાં સહાય કરે છે.",
+      "privacy": "ગોપનીયતા નીતિ",
+      "terms": "નિયમો",
+      "contact": "સંપર્ક"
+    }
+  },
+  "dashboard": {
+    "sidebar": {
+      "home": "હોમ",
+      "newAnalysis": "નવું વિશ્લેષણ",
+      "myReports": "મારી રિપોર્ટ્સ",
+      "howItWorks": "તે કેવી રીતે કામ કરે છે",
+      "settings": "સેટિંગ્સ",
+      "language": "ભાષા"
+    },
+    "upload": {
+      "title": "🔒 પુરાવા ફાઇલ અપલોડ કરો",
+      "dragDrop": "ખેંચો અને છોડો અથવા બ્રાઉઝ કરો",
+      "supported": "સમર્થિત: MP3 MP4 WAV PDF JPG PNG",
+      "maxSize": "મહત્તમ કદ: પ્રતિ ફાઇલ 100MB"
+    },
+    "analysis": {
+      "options": {
+        "detectImpersonation": "ઓળખચોરી શોધો (CBI/ED/પોલીસ/RBI)",
+        "extractEntities": "મુખ્ય એન્ટિટીઝ કાઢો (નામ, નંબરો, રકમ)",
+        "identifyCoercion": "જબરજસ્તી વ્યૂહરચનાઓ ઓળખો",
+        "checkDeepfake": "ડીપફેક સૂચકો તપાસો",
+        "crossReference": "રાષ્ટ્રીય સ્કેમ ડેટાબેસ સાથે ક્રોસ-રેફરન્સ"
+      },
+      "language": "રિપોર્ટ આઉટપુટ માટે ભાષા",
+      "analyzeNow": "🚀 હમણાં વિશ્લેષણ કરો",
+      "processing": {
+        "fileReceived": "✅ ફાઇલ પ્રાપ્ત અને માન્ય",
+        "extracting": "⟳ સામગ્રી કાઢી રહ્યા છીએ...",
+        "threatAnalysis": "⟳ ધમકી વિશ્લેષણ એજન્ટ ચલાવી રહ્યા છીએ...",
+        "correlating": "⟳ સ્કેમ ડેટાબેસ સાથે સહસંબંધ...",
+        "generating": "⟳ રિપોર્ટ જનરેટ કરી રહ્યા છીએ..."
+      }
+    },
+    "results": {
+      "caseId": "કેસ આઈડી",
+      "file": "ફાઇલ",
+      "duration": "અવધિ",
+      "analyzed": "વિશ્લેષિત",
+      "threatScore": "ધમકી સ્કોર",
+      "highRisk": "ઉચ્ચ જોખમ — ડિજિટલ અરેસ્ટ સ્કેમ મળ્યો",
+      "stats": {
+        "threatLevel": "ધમકી સ્તર",
+        "scamType": "સ્કેમ પ્રકાર",
+        "entitiesFound": "મળેલી એન્ટિટીઝ",
+        "confidence": "આત્મવિશ્વાસ"
+      },
+      "tabs": {
+        "executiveSummary": "કાર્યકારી સારાંશ",
+        "detailedEvidence": "વિગતવાર પુરાવા",
+        "mitigationSteps": "શમન પગલાઓ",
+        "forensicReport": "ફોરેન્સિક રિપોર્ટ"
+      }
+    }
+  },
+  "report": {
+    "executiveSummary": {
+      "caseOverview": "કેસ અવલોકન",
+      "scamClassification": "સ્કેમ વર્ગીકરણ",
+      "severity": "ગંભીરતા",
+      "recommendedAction": "ભલામણ કરેલ કાર્ય"
+    },
+    "evidence": {
+      "transcription": "ટ્રાંસક્રિપ્શન",
+      "extractedText": "કાઢેલો ટેક્સ્ટ",
+      "keyEntities": "મુખ્ય એન્ટિટીઝ",
+      "entityType": "એન્ટિટી પ્રકાર",
+      "value": "મૂલ્ય",
+      "riskFlag": "જોખમ ફ્લેગ"
+    },
+    "mitigation": {
+      "immediateActions": "તાત્કાલિક કાર્યો",
+      "preventiveMeasures": "નિવારક પગલાં"
+    },
+    "forensic": {
+      "downloadPdf": "⬇️ PDF રિપોર્ટ ડાઉનલોડ કરો",
+      "shareWhatsapp": "📤 WhatsApp દ્વારા શેર કરો",
+      "emailReport": "📧 રિપોર્ટ ઇમેઇલ કરો"
+    }
+  },
+  "common": {
+    "systemOnline": "🟢 સિસ્ટમ ઓનલાઇન",
+    "high": "ઉચ્ચ",
+    "medium": "મધ્યમ",
+    "low": "નીચું",
+    "critical": "ગંભીર",
+    "digitalArrest": "ડિજિટલ અરેસ્ટ",
+    "justNow": "હમણાં"
+  }
+}
