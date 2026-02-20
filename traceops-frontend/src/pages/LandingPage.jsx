@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Navbar from '../components/Navbar';
 import { useEffect, useState } from 'react';
+import Login from './Login';
 
 const LandingPage = () => {
   const { t } = useTranslation();
@@ -37,6 +38,8 @@ const LandingPage = () => {
   return (
     <div className="min-h-screen relative overflow-hidden">
       <Navbar />
+
+      <Login  className="mt-7"/>
       
       {/* Animated background particles */}
       <div className="fixed inset-0 pointer-events-none">
@@ -62,7 +65,7 @@ const LandingPage = () => {
       </div>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-6 relative z-10">
+      {/* <section className="pt-32 pb-20 px-6 relative z-10">
         <div className="container mx-auto text-center">
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -98,7 +101,7 @@ const LandingPage = () => {
             </Link>
           </motion.div>
         </div>
-      </section>
+      </section> */}
 
       {/* Stats Row */}
       <section className="py-12 px-6 relative z-10">

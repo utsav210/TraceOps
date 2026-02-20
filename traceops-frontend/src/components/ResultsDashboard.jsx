@@ -7,6 +7,15 @@ import TraceOpsLogo from './TraceOpsLogo';
 const ResultsDashboard = ({ analysisResult }) => {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState('summary');
+  const [showNotification, setShowNotification] = useState(false);
+
+  const handleFIRClick = () => {
+    setShowNotification(true);
+    setTimeout(() => {
+      setShowNotification(false);
+    }, 3000);
+  };
+
 
   // Mock data - replace with actual analysis result
   const result = analysisResult || {
@@ -144,33 +153,37 @@ const ExecutiveSummary = ({ result }) => {
     <div className="space-y-6">
       <div>
         <h3 className="font-heading text-xl mb-3 text-primary">
-          {t('report.executiveSummary.caseOverview')}
+          {t("report.executiveSummary.caseOverview")}
         </h3>
         <p className="text-gray-700 leading-relaxed">
-          This audio recording contains strong indicators of a Digital Arrest scam. The caller poses as an officer from the Central Bureau of Investigation (CBI) and threatens the victim with immediate arrest unless a payment of ₹2,40,000 is made within 2 hours...
+          This audio recording contains strong indicators of a Digital Arrest
+          scam. The caller poses as an officer from the Central Bureau of
+          Investigation (CBI) and threatens the victim with immediate arrest
+          unless a payment of ₹2,40,000 is made within 2 hours...
         </p>
       </div>
       <div className="grid md:grid-cols-2 gap-4">
         <div>
           <div className="text-sm text-gray-600 mb-1">
-            {t('report.executiveSummary.scamClassification')}
+            {t("report.executiveSummary.scamClassification")}
           </div>
           <div className="text-primary font-bold">
-            {t('common.digitalArrest')} / GOVERNMENT IMPERSONATION
+            {t("common.digitalArrest")} / GOVERNMENT IMPERSONATION
           </div>
         </div>
         <div>
           <div className="text-sm text-gray-600 mb-1">
-            {t('report.executiveSummary.severity')}
+            {t("report.executiveSummary.severity")}
           </div>
-          <div className="text-danger font-bold">{t('common.critical')}</div>
+          <div className="text-danger font-bold">{t("common.critical")}</div>
         </div>
         <div className="md:col-span-2">
           <div className="text-sm text-gray-600 mb-1">
-            {t('report.executiveSummary.recommendedAction')}
+            {t("report.executiveSummary.recommendedAction")}
           </div>
           <div className="text-safe font-bold">
-            File FIR immediately at cybercrime.gov.in
+           
+              File FIR immediately at cybercrime.gov.in
           </div>
         </div>
       </div>
